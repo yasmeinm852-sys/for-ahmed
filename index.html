@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Check — For Ahmed</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 30px;
+      width: 90%;
+      max-width: 440px;
+      box-shadow: 0 0 25px rgba(255, 77, 109, 0.15);
+      text-align: center;
+    }
+    h2 {
+      color: #58a6ff;
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+    .prompt {
+      text-align: left;
+      background: #0d1117;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 3px solid #58a6ff;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #fff;
+      font-family: inherit;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 1rem;
+    }
+    button {
+      background: #238636;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #2ea043;
+    }
+    #error {
+      color: #f85149;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+    }
+    #secret {
+      display: none;
+    }
+    .heart {
+      font-size: 3.5rem;
+      animation: beat 1s infinite;
+      margin: 10px 0;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    pre {
+      text-align: left;
+      background: #0d1117;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      color: #7ee787;
+      font-size: 0.85rem;
+      overflow-x: auto;
+    }
+    .status {
+      color: #3fb950;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- شاشة الدخول -->
+    <div id="login">
+      <h2>🔒 Security Verification Required</h2>
+      <div class="prompt">
+        > Target: <strong>Yasmine's Heart</strong><br />
+        > Protocol: <strong>Encrypted Love</strong><br />
+        > Question: Who is the only trusted host?
+      </div>
+      <!-- تقدرِي تغيّري كلمة السر من هنا -->
+      <input type="text" id="keyInput" placeholder="Enter your name..." />
+      <button onclick="checkAccess()">Connect</button>
+      <div id="error">❌ Access Denied! Hint: It starts with 'A' 😉</div>
+    </div>
+
+    <!-- المحتوى السري (بيفتح بعد الإجابة الصح) -->
+    <div id="secret">
+      <div class="status">✅ Access Granted! Connection Secure.</div>
+      <div class="heart">❤️</div>
+      <pre>
+recipient: "Ahmed"
+issued_by: "Yasmine (CS Engineer)"
+track: "Networks & Security"
+status: "trusted_host"
+encryption: "unbreakable"
+expiration: "never"
+message: "You bypassed my firewall straight to my heart."
+      </pre>
+    </div>
+  </div>
+
+  <script>
+    function checkAccess() {
+      const val = document.getElementById("keyInput").value.trim().toLowerCase();
+      // بيقبل "ahmed" أو "أحمد" أو "احمد"
+      if (val === "ahmed" || val === "احمد" || val === "أحمد") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("secret").style.display = "block";
+      } else {
+        document.getElementById("error").style.display = "block";
+      }
+    }
+    // تشغيل الزرار لو داس Enter
+    document.getElementById("keyInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkAccess();
+    });
+  </script>
+</body>
+</html>
